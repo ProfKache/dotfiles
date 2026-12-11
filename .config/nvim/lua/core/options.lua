@@ -27,12 +27,12 @@ set.inccommand = "split"
 -- Enable break indent
 set.breakindent = true
 
--- Highlight when yanking(copying) text
-vim.api.nvim_create_autocmd("TextYankPost", {
-	desc = "Highlight when yanking(copying) text",
+-- Highlight when yanking(copying) or pasting text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+	desc = "Highlight when yanking(copying) or pasting text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.hl.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
