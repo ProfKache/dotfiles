@@ -14,6 +14,15 @@ return {
 	},
 
 	config = function()
-		require("noice").setup({ routes = { { view = "cmdline", filter = { event = "msg_showmode" } } } })
+		require("noice").setup({
+			routes = { { view = "cmdline", filter = { event = "msg_showmode" } } },
+			lsp = {
+				override = {
+					["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+					["vim.lsp.util.stylize_markdown"] = true,
+					["cmp.entry.get_documentation"] = true,
+				},
+			},
+		})
 	end,
 }
