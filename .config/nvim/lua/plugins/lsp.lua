@@ -287,10 +287,15 @@ return {
 				settings = {
 					pylsp = {
 						plugins = {
+							-- Completions only; ruff handles linting and formatting
 							pycodestyle = { enabled = false },
 							pyflakes = { enabled = false },
+							flake8 = { enabled = false },
+							mccabe = { enabled = false },
 							pylint = { enabled = false },
 							pydocstyle = { enabled = false },
+							autopep8 = { enabled = false },
+							yapf = { enabled = false },
 							rope_autoimport = { enabled = true },
 						},
 					},
@@ -314,19 +319,16 @@ return {
 		})
 		require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+		-- mason-lspconfig v2 dropped `handlers`, so register the overrides above
+		-- with vim.lsp.config before it auto-enables the installed servers.
+		for server_name, server in pairs(servers) do
+			server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+			vim.lsp.config(server_name, server)
+		end
+
 		require("mason-lspconfig").setup({
-			handlers = {
-				function(server_name)
-					local server = servers[server_name] or {}
-					-- This handles overriding only values explicitly passed
-					-- by the server configuration above. Useful when disabling
-					-- certain features of an LSP (for example, turning off formatting for tsserver)
-					if server_name ~= "jdtls" then
-						server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-						require("lspconfig")[server_name].setup(server)
-					end
-				end,
-			},
+			-- jdtls is started by nvim-jdtls in ftplugin/java.lua
+			automatic_enable = { exclude = { "jdtls" } },
 		})
 	end,
 }
