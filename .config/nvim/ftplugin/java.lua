@@ -21,7 +21,7 @@ local config = {
 	-- The command that starts the language server
 	-- See: https://github.com/eclipse/eclipse.jdt.ls#running-from-the-command-line
 	cmd = {
-		vim.env.HOME .. "/.asdf/installs/java/openjdk-21.0.2/bin/java",
+		vim.env.HOME .. "/.asdf/installs/java/openjdk-25.0.2/bin/java",
 		"-Declipse.application=org.eclipse.jdt.ls.core.id1",
 		"-Dosgi.bundles.defaultStartLevel=4",
 		"-Declipse.product=org.eclipse.jdt.ls.core.product",
@@ -53,8 +53,8 @@ local config = {
 	-- See https://github.com/eclipse/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
 	settings = {
 		java = {
-			-- TODO Replace this with the absolute path to your main java version (JDK 21 or higher)
-			home = vim.env.HOME .. "/.asdf/installs/java/openjdk-21.0.2",
+			-- TODO Replace this with the absolute path to your main java version (JDK 25 or higher)
+			home = vim.env.HOME .. "/.asdf/installs/java/openjdk-25.0.2",
 			eclipse = {
 				downloadSources = true,
 			},
@@ -98,6 +98,10 @@ local config = {
 					{
 						name = "JavaSE-24",
 						path = vim.env.HOME .. "/.asdf/installs/java/openjdk-24.0.1",
+					},
+					{
+						name = "JavaSE-25",
+						path = vim.env.HOME .. "/.asdf/installs/java/openjdk-25.0.2",
 					},
 				},
 			},
