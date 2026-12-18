@@ -10,7 +10,7 @@ config.font = wezterm.font("DankMono Nerd Font", {
 	weight = "Regular",
 })
 
-config.font_size = 19
+config.font_size = 18
 config.line_height = 1.2
 
 -- Use X11 instead of Wayland.
@@ -48,11 +48,11 @@ config.keys = {
 		mods = "CTRL",
 		action = act.CopyTo("ClipboardAndPrimarySelection"),
 	},
-	{
-		key = "w",
-		mods = "CTRL",
-		action = act.CloseCurrentPane({ confirm = false }),
-	},
+	-- {
+	-- 	key = "w",
+	-- 	mods = "CTRL",
+	-- 	action = act.CloseCurrentPane({ confirm = false }),
+	-- },
 	{
 		key = "q",
 		mods = "WIN",
